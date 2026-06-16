@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIBECHECK | Agents of Chaos</title>
+  <meta name="description" content="The ultimate rapid-fire personality quiz that roasts you and matches you with your social archetype. Face the roast. Own the result." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- VIEW 1: LANDING CANVAS                          -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="landing-view" class="view active">
+
+    <!-- WebGL Shader Background -->
+    <canvas id="shader-canvas"></canvas>
+
+    <!-- Fixed Header -->
+    <header class="site-header" id="site-header">
+      <div class="header-left">
+        <span class="logo">VIBE<span class="logo-accent">CHECK</span></span>
+        <nav class="header-nav">
+          <a href="#" class="nav-link">ROAST_FEED</a>
+          <a href="#" class="nav-link">GLOBAL_RANKS</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <button class="btn-outline-sm">VIEW RANKS</button>
+        <span class="material-symbols-outlined icon-btn" aria-label="Notifications">notifications</span>
+        <span class="material-symbols-outlined icon-btn" aria-label="Account">account_circle</span>
+      </div>
+    </header>
+
+    <!-- Top Page Progress Bar -->
+    <div class="page-progress-bar" id="page-progress-bar">
+      <div class="page-progress-fill" id="page-progress-fill"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <span class="system-label">SYSTEM ONLINE</span>
+        <h1 class="hero-title">
+          VIBE<span class="accent">CHECK</span>
+        </h1>
+        <p class="hero-subtitle">
+          The ultimate high-stakes arena for digital social dominance.<br />
+          Answer 10 questions. Face the roast. Own your archetype.
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-primary neon-glow" id="start-roast-btn" onclick="startQuiz()">
+            START THE ROAST 🔥
+          </button>
+          <button class="btn-outline" onclick="void(0)">
+            VIEW GLOBAL RANKS
+          </button>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator">
+        <span class="label-caps">SCROLL TO EXPLORE</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Info Section -->
+    <section class="bento-section">
+      <div class="bento-container">
+        <div class="bento-grid">
+          <!-- Large Feature -->
+          <div class="bento-card bento-large" id="bento-ai">
+            <div class="bento-inner">
+              <span class="label-caps accent">01. AI-DRIVEN ROASTS</span>
+              <h2 class="bento-title">Savage Intelligence</h2>
+              <p class="bento-desc">Our scoring engine uses advanced behavioral analysis to dissect your social patterns with surgical precision.</p>
+            </div>
+            <span class="material-symbols-outlined bento-icon">bolt</span>
+          </div>
+          <!-- Small Feature -->
+          <div class="bento-card bento-small bento-accent">
+            <span class="label-caps">LIVE STATUS</span>
+            <h2 class="bento-title-sm">4.2K Agents<br/>Active Now</h2>
+            <span class="material-symbols-outlined bento-arrow">arrow_forward</span>
+          </div>
+          <!-- Feature 3 -->
+          <div class="bento-card bento-small" id="bento-encryption">
+            <span class="material-symbols-outlined accent mb-sm">shield</span>
+            <h3 class="label-caps accent">Elite Encryption</h3>
+            <p class="bento-desc-sm">Your data is destroyed immediately after the roast. Total anonymity guaranteed.</p>
+          </div>
+          <!-- Feature 4 -->
+          <div class="bento-card bento-large bento-row" id="bento-ranks">
+            <div class="bento-avatar">
+              <span class="material-symbols-outlined">trophy</span>
+            </div>
+            <div>
+              <h3 class="bento-title">Global Leaderboards</h3>
+              <p class="bento-desc">Climb the ranks and earn your title as a Grandmaster Roaster. Only the thick-skinned survive.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Landing Footer -->
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="label-caps footer-logo">VIBECHECK</span>
+        <span class="label-caps muted">© 2026 VIBECHECK. AGENTS OF CHAOS ONLY.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+        <a href="#" class="footer-link">API</a>
+        <a href="#" class="footer-link">Discord</a>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- VIEW 2: QUIZ DASHBOARD                          -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="quiz-view" class="view">
+
+    <!-- Fixed Quiz Progress Bar -->
+    <div class="quiz-progress-bar" id="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+    </div>
+
+    <!-- Fixed Header -->
+    <header class="site-header quiz-header">
+      <div class="header-left">
+        <span class="logo">VIBE<span class="logo-accent">CHECK</span></span>
+        <nav class="header-nav">
+          <a href="#" class="nav-link">ROAST_FEED</a>
+          <a href="#" class="nav-link">GLOBAL_RANKS</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <button class="btn-outline-sm" onclick="showView('landing-view')">← BACK</button>
+        <span class="material-symbols-outlined icon-btn">notifications</span>
+        <span class="material-symbols-outlined icon-btn">account_circle</span>
+      </div>
+    </header>
+
+    <!-- Quiz Main Content -->
+    <main class="quiz-main">
+      <!-- Decorative watermarks -->
+      <div class="quiz-watermark-left" aria-hidden="true">MAIN_CHARACTER_ENERGY</div>
+      <div class="quiz-watermark-right" aria-hidden="true">?</div>
+
+      <!-- The Interrogation Card -->
+      <section class="quiz-card" id="quiz-card">
+
+        <!-- Sticker Badges -->
+        <div class="sticker-top-right" aria-hidden="true">
+          <span class="sticker sticker-red">VIBE CHECKED ✓</span>
+          <span class="sticker sticker-white">FR FR 💀</span>
+        </div>
+        <div class="sticker-bottom-left" aria-hidden="true">
+          <span class="sticker sticker-error">L + RATIO</span>
+        </div>
+
+        <!-- Quiz Metadata -->
+        <div class="quiz-meta">
+          <div class="quiz-meta-left">
+            <span class="label-caps accent quiz-phase-label">CURRENT_PHASE</span>
+            <span class="quiz-counter" id="quiz-counter">QUESTION 01 / 10</span>
+          </div>
+          <div class="quiz-timer" id="quiz-timer" aria-live="polite">
+            <span class="material-symbols-outlined">timer</span>
+            <span id="timer-display">00:00</span>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="quiz-question-wrap">
+          <h1 class="quiz-question" id="quiz-question">Loading question...</h1>
+        </div>
+
+        <!-- Keyboard hint -->
+        <p class="keyboard-hint label-caps" aria-label="Keyboard shortcuts: press 1, 2, 3, or 4 to select an answer">
+          <span class="material-symbols-outlined" style="font-size:12px;vertical-align:middle">keyboard</span>
+          PRESS 1 2 3 4 TO SELECT
+        </p>
+
+        <!-- Answer Grid -->
+        <div class="answer-grid" id="answer-grid" role="group" aria-label="Answer options">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Card Footer -->
+        <div class="quiz-card-footer">
+          <button class="quiz-report-btn" aria-label="Report question">
+            <span class="material-symbols-outlined">report</span>
+            SITCH_REPORT
+          </button>
+          <div class="quiz-block-progress" id="quiz-block-progress" aria-label="Progress blocks">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- VIEW 3: RESULTS WORKSPACE                       -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="results-view" class="view">
+
+    <!-- Fixed Header -->
+    <header class="site-header results-header">
+      <div class="header-left">
+        <span class="logo">VIBE<span class="logo-accent">CHECK</span></span>
+        <nav class="header-nav">
+          <a href="#" class="nav-link">ROAST_FEED</a>
+          <a href="#" class="nav-link">GLOBAL_RANKS</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <button class="btn-outline-sm" onclick="restartQuiz()">RETAKE QUIZ</button>
+        <span class="material-symbols-outlined icon-btn">account_circle</span>
+        <span class="material-symbols-outlined icon-btn">notifications</span>
+      </div>
+    </header>
+
+    <!-- Side Navigation -->
+    <aside class="side-nav" aria-label="Side navigation">
+      <div class="side-nav-user">
+        <div class="side-nav-avatar">
+          <span class="material-symbols-outlined">bolt</span>
+        </div>
+        <div>
+          <p class="side-nav-name">Agent Alpha</p>
+          <p class="label-caps muted side-nav-role">Elite Roaster</p>
+        </div>
+      </div>
+      <nav class="side-nav-links">
+        <a href="#" class="side-nav-item"><span class="material-symbols-outlined">home</span><span>Home</span></a>
+        <a href="#" class="side-nav-item active"><span class="material-symbols-outlined">analytics</span><span>Dashboard</span></a>
+        <a href="#" class="side-nav-item"><span class="material-symbols-outlined">history</span><span>History</span></a>
+        <a href="#" class="side-nav-item"><span class="material-symbols-outlined">settings</span><span>Settings</span></a>
+      </nav>
+      <div class="side-nav-status">
+        <p class="label-caps muted" style="font-size:10px;margin-bottom:6px">CURRENT STATUS</p>
+        <p class="accent" style="font-weight:900;margin-bottom:12px">CHAOS LEVEL: MAX</p>
+        <button class="btn-primary" style="width:100%;padding:8px;font-size:11px">UPGRADE TO PRO</button>
+      </div>
+    </aside>
+
+    <!-- Main Results Canvas -->
+    <main class="results-main">
+      <div class="results-grid">
+
+        <!-- LEFT COLUMN: Text Burn -->
+        <div class="results-left">
+          <div class="archetype-badge-row">
+            <span class="archetype-badge label-caps" id="archetype-badge">RESULT ARCHETYPE</span>
+          </div>
+          <h1 class="archetype-title" id="archetype-title">The Chaos Catalyst</h1>
+
+          <!-- Roast paragraph -->
+          <div class="roast-scroll-wrap">
+            <div class="roast-text-inner" id="roast-text">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- Vibe Cards -->
+          <div class="vibe-cards-grid">
+            <div class="vibe-card" id="best-friend-card">
+              <div class="vibe-card-header">
+                <span class="material-symbols-outlined">person_check</span>
+                <span class="label-caps">BEST FRIEND VIBE</span>
+              </div>
+              <h3 class="vibe-card-title" id="best-friend-title">The Accomplice</h3>
+              <p class="vibe-card-desc" id="best-friend-desc">Loading...</p>
+            </div>
+            <div class="vibe-card" id="partner-card">
+              <div class="vibe-card-header">
+                <span class="material-symbols-outlined">favorite</span>
+                <span class="label-caps">ROMANTIC PARTNER VIBE</span>
+              </div>
+              <h3 class="vibe-card-title" id="partner-title">Total Eclipse</h3>
+              <p class="vibe-card-desc" id="partner-desc">Loading...</p>
+            </div>
+          </div>
+
+          <!-- Action Row -->
+          <div class="results-action-row">
+            <button class="btn-primary neon-glow" id="share-btn" onclick="shareResults()">
+              <span class="material-symbols-outlined">share</span>
+              SHARE ARCHETYPE
+            </button>
+            <button class="btn-outline" onclick="restartQuiz()">
+              <span class="material-symbols-outlined">refresh</span>
+              RETAKE QUIZ
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Meme Panel -->
+        <div class="results-right">
+          <!-- Floating Stickers -->
+          <div class="result-sticker sticker-float" style="top:-24px;left:-24px;animation-delay:0.5s" aria-hidden="true">
+            <div class="sticker sticker-red sticker-lg">FR FR</div>
+          </div>
+          <div class="result-sticker sticker-float" style="bottom:-16px;right:-8px;animation-delay:1.2s" aria-hidden="true">
+            <div class="sticker sticker-error sticker-lg rotate-6">L + RATIO</div>
+          </div>
+          <div class="result-sticker sticker-float" style="top:50%;right:-32px;animation-delay:2.1s" aria-hidden="true">
+            <div class="sticker sticker-outline rotate-neg6">
+              <span class="material-symbols-outlined" style="font-size:14px">warning</span> SKILL ISSUE
+            </div>
+          </div>
+
+          <!-- Meme Frame -->
+          <div class="meme-frame" id="roast-meme">
+            <img id="meme-img" src="" alt="Your archetype meme" class="meme-img" />
+            <div class="meme-caption-overlay" id="meme-caption">
+              <p class="label-caps accent" style="font-size:10px;letter-spacing:0.2em;margin-bottom:8px">GENERATED MEME // SYSTEM_OVERRIDE</p>
+              <h4 class="meme-quote" id="meme-quote">"I'M NOT TOXIC, I'M JUST A HIGH-RESOLUTION TRUTH."</h4>
+            </div>
+          </div>
+
+          <!-- Social Proof Pill -->
+          <div class="social-proof-pill">
+            <div class="avatar-stack">
+              <div class="mini-avatar" style="background:#c8c6c5">AJ</div>
+              <div class="mini-avatar" style="background:#ff5357;color:#5c000b">VK</div>
+              <div class="mini-avatar" style="background:#353534">+12</div>
+            </div>
+            <p class="label-caps accent social-pulse" id="social-proof-text">12 OTHERS JUST GOT COOKED</p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- GLOBAL: Toast Notification                      -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="share-toast" id="share-toast" role="status" aria-live="polite">
+    Link copied to clipboard! Paste it into your group chat.
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
